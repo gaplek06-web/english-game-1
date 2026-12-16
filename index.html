@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>English Adventure World</title>
+<meta name="claude:search" content="Game belajar bahasa Inggris untuk anak usia 5 sampai 8 tahun. Ada maskot Buddy, 8 dunia dengan 120 kata bergambar, permainan tebak gambar, memory match, cari harta karun kata dan susun huruf, laboratorium pelafalan dengan mikrofon, tantangan harian, koleksi stiker, dan catatan kemajuan. Mirip aplikasi belajar anak seperti Duolingo ABC.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D3EEFF;--bg2:#F1FBE0;--cd:#fff;--ink:#23304A;--mu:#5D6B88;--ln:#CBDDEE;--c1:#E5533D;--c2:#F2A900;--c3:#1E9E6A;--c4:#2F7FE0;--c5:#7A5AF0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121B2E;--bg2:#17243B;--cd:#1F2E4A;--ink:#F2F6FF;--mu:#A9B7D4;--ln:#2D3F63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121B2E;--bg2:#17243B;--cd:#1F2E4A;--ink:#F2F6FF;--mu:#A9B7D4;--ln:#2D3F63;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font:500 18px/1.4 Fredoka,"Segoe UI",system-ui,sans-serif}
+button{font-family:inherit;color:inherit}
+#top{max-width:960px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.logo{font-size:20px;font-weight:700}.sp1{flex:1}
+.hb{background:var(--cd);border:0;border-radius:16px;padding:8px 14px;font-size:18px;font-weight:600;box-shadow:0 3px 0 var(--ln);cursor:pointer;min-height:44px}
+main{max-width:960px;margin:0 auto;padding:4px 14px 40px}
+.bud{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.bb{background:none;border:0;padding:0;cursor:pointer;flex:none}
+.buddy{width:92px;height:92px;display:block}
+.buddy.wow{animation:hop .5s 2}
+@keyframes hop{50%{transform:translateY(-12px) scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sp{background:var(--cd);border-radius:20px;padding:10px 16px;box-shadow:0 4px 0 var(--ln)}
+.sp b{display:block;font-size:21px;line-height:1.2}.sp span{color:var(--mu);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 8px;border-radius:26px;color:#fff;text-decoration:none;font-size:19px;font-weight:700;line-height:1.15;border:0;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.22);text-align:center;min-height:132px}
+.tile:active,.btn:active,.opt:active{transform:translateY(4px)}
+.tile i{font-style:normal;font-size:46px}.tile small{font-weight:500;font-size:14px}
+.k1{background:#E0523C}.k2{background:#F2A900;color:#2B2100}.k3{background:#1E9E6A}.k4{background:#2F7FE0}.k5{background:#7A5AF0}
+.card{background:var(--cd);border-radius:26px;padding:16px;box-shadow:0 5px 0 var(--ln);margin:12px 0;text-align:center}
+.big{display:block;font-size:min(28vw,120px);line-height:1.15}.big.sm,.num.sm{font-size:52px}
+.dot{display:inline-block;width:110px;height:110px;border-radius:50%;border:4px solid var(--ln)}.dot.sm{width:50px;height:50px}
+.num{display:block;font-size:90px;font-weight:700;color:var(--c4);line-height:1.2}
+.wd{font-size:44px;font-weight:700;line-height:1.1}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
+.opt{font-size:26px;font-weight:700;line-height:1.1;padding:14px 8px;border-radius:22px;border:3px solid var(--ln);background:var(--cd);color:var(--ink);cursor:pointer;min-height:78px;box-shadow:0 5px 0 var(--ln)}
+.opt.no{opacity:.35}.opt.ok{background:var(--c3);border-color:var(--c3);color:#fff}
+.opt.tl{width:64px;min-height:64px;font-size:30px;padding:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:19px;font-weight:700;padding:14px 20px;min-height:56px;border-radius:20px;border:0;background:var(--cd);box-shadow:0 5px 0 var(--ln);cursor:pointer}
+.btn.big{background:var(--c1);color:#fff;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.22);padding:16px 28px}
+.btn.big.mic{background:var(--c5);margin:10px 0}.btn.big.mic.on{background:var(--c1)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.chip{flex:none;border:3px solid var(--ln);background:var(--cd);font-size:17px;font-weight:600;padding:8px 16px;border-radius:99px;cursor:pointer}.chip.on{background:var(--c4);border-color:var(--c4);color:#fff}
+.slots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.slot{width:52px;height:62px;border-bottom:5px solid var(--c4);font-size:42px;font-weight:700;line-height:1.3}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.mc{aspect-ratio:1;border:0;border-radius:18px;background:var(--c5);color:#fff;font-size:30px;cursor:pointer;display:grid;place-items:center;padding:2px;overflow:hidden}
+.mc.op{background:var(--cd);color:var(--ink);box-shadow:inset 0 0 0 3px var(--c4)}.mc.ok{background:var(--c3);color:#fff}
+.mc b{font-size:clamp(14px,4vw,22px)}
+.pb{height:14px;background:var(--ln);border-radius:9px;overflow:hidden;margin:4px 0}.pb i{display:block;height:100%;background:var(--c3);border-radius:9px}
+.tip{background:#FFF3CF;color:#5A4300;border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.heard{color:var(--mu);font-size:16px}.note{color:var(--mu);font-size:14px;max-width:60ch;margin:10px auto}
+.stk{display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:var(--cd);border:0;box-shadow:0 3px 0 var(--ln);cursor:pointer;font-size:14px;padding:2px}
+.stk.lock{opacity:.5;font-size:30px;cursor:default}.stk span{font-size:34px;line-height:1}.stk .dot{width:38px;height:38px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
+h2{font-size:21px;margin:18px 0 8px}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.modal .card{max-width:400px;width:100%;max-height:92vh;overflow:auto}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stat div{background:var(--cd);border-radius:20px;padding:12px;box-shadow:0 4px 0 var(--ln);text-align:center}.stat b{display:block;font-size:30px}
+.wr{display:flex;align-items:center;gap:10px;margin:8px 0}.wr .pb{flex:1}
+.shake{animation:shake .35s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app"></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=a=>a[Math.random()*a.length|0],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const KEY='eaw-v1',DEF=()=>({st:0,l:{},days:{},rate:.8,snd:1,dc:''});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign(DEF(),S||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dk=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,hasSR=!!SR,hasTTS='speechSynthesis' in window;
+
+/* DATA: 8 worlds x 15 words */
+const W=[
+{n:'Animal Island',e:'🏝️',c:'#2E9E5B',tp:['I see {A} {w}.'],d:'cat,Kucing,🐱;dog,Anjing,🐶;fish,Ikan,🐟;bird,Burung,🐦;cow,Sapi,🐮;pig,Babi,🐷;duck,Bebek,🦆;frog,Katak,🐸;lion,Singa,🦁;monkey,Monyet,🐵;elephant,Gajah,🐘;rabbit,Kelinci,🐰;horse,Kuda,🐴;tiger,Harimau,🐯;bear,Beruang,🐻'},
+{n:'Fruit & Food Land',e:'🍎',c:'#D9534F',tp:['This {w} is yummy.'],d:'apple,Apel,🍎;banana,Pisang,🍌;orange,Jeruk,🍊;grape,Anggur,🍇;mango,Mangga,🥭;watermelon,Semangka,🍉;strawberry,Stroberi,🍓;pineapple,Nanas,🍍;bread,Roti,🍞;egg,Telur,🥚;rice,Nasi,🍚;milk,Susu,🥛;cheese,Keju,🧀;cake,Kue,🍰;chicken,Ayam,🍗'},
+{n:'My Home',e:'🏠',c:'#3F7FD9',tp:['I see {A} {w}.'],d:'house,Rumah,🏠;door,Pintu,🚪;bed,Tempat tidur,🛏️;chair,Kursi,🪑;light,Lampu,💡;key,Kunci,🔑;clock,Jam,🕒;phone,Ponsel,📱;radio,Radio,📻;window,Jendela,🪟;couch,Sofa,🛋️;bath,Bak mandi,🛁;spoon,Sendok,🥄;umbrella,Payung,☂️;candle,Lilin,🕯️'},
+{n:'School Town',e:'🏫',c:'#8A5CF0',tp:['I see {A} {w}.','I like {w}.'],sp:12,d:'book,Buku,📖;pencil,Pensil,✏️;pen,Pulpen,🖊️;bag,Tas,🎒;school,Sekolah,🏫;bus,Bus,🚌;ruler,Penggaris,📏;scissors,Gunting,✂️;teacher,Guru,🧑‍🏫;computer,Komputer,💻;map,Peta,🗺️;ball,Bola,⚽;paper,Kertas,📄;paint,Cat warna,🎨;music,Musik,🎵'},
+{n:'Color Kingdom',e:'🌈',c:'#C2418B',tp:['My favorite color is {w}.'],d:'red,Merah,#E53935;blue,Biru,#1E88E5;yellow,Kuning,#FDD835;green,Hijau,#43A047;orange,Oranye,#FB8C00;purple,Ungu,#8E24AA;pink,Merah muda,#F48FB1;brown,Cokelat,#6D4C41;black,Hitam,#212121;white,Putih,#FFFFFF;gray,Abu-abu,#9E9E9E;gold,Emas,#D4AF37;silver,Perak,#C0C0C0;cream,Krem,#FFF1C9;rainbow,Pelangi,🌈'},
+{n:'Number Planet',e:'🪐',c:'#1F8FA8',tp:['This is number {w}.'],d:'one,Satu,1;two,Dua,2;three,Tiga,3;four,Empat,4;five,Lima,5;six,Enam,6;seven,Tujuh,7;eight,Delapan,8;nine,Sembilan,9;ten,Sepuluh,10;eleven,Sebelas,11;twelve,Dua belas,12;thirteen,Tiga belas,13;fourteen,Empat belas,14;fifteen,Lima belas,15'},
+{n:'Nature World',e:'🌳',c:'#4C9A2A',tp:['I see the {w}.'],d:'tree,Pohon,🌳;flower,Bunga,🌸;sun,Matahari,☀️;moon,Bulan,🌙;star,Bintang,⭐;cloud,Awan,☁️;rain,Hujan,🌧️;snow,Salju,❄️;mountain,Gunung,⛰️;river,Sungai,🏞️;sea,Laut,🌊;leaf,Daun,🍃;fire,Api,🔥;wind,Angin,💨;beach,Pantai,🏖️'},
+{n:'My Body & Feelings',e:'😊',c:'#D9822B',tp:['Touch your {w}.','I am {w}.'],sp:8,d:'eye,Mata,👁️;ear,Telinga,👂;nose,Hidung,👃;mouth,Mulut,👄;hand,Tangan,✋;foot,Kaki,🦶;leg,Tungkai,🦵;arm,Lengan,💪;happy,Senang,😊;sad,Sedih,😢;angry,Marah,😠;tired,Lelah,😴;hungry,Lapar,🤤;scared,Takut,😨;sick,Sakit,🤒'}];
+const ALL=[];
+W.forEach((w,wi)=>w.d.split(';').forEach((x,i)=>{const[a,b,c]=x.split(',');const t=w.sp&&i>=w.sp?w.tp[1]:w.tp[0],f=wi==7&&i>=8;
+ALL.push({k:wi+':'+a,en:a,id:b,e:c,wi,s:t.replace('{A}',/^[aeiou]/.test(a)?'an':'a').replace('{w}',a),lv:a.length<=3?'Mudah':a.length<=5?'Sedang':'Sulit',
+ins:wi==5?'Find number '+a+'!':wi==4?'Find '+a+'!':f?'Find the '+a+' face!':'Find the '+a+'!',insId:'Cari '+b.toLowerCase()+'!'})}));
+const PL=[
+{n:'TH',tip:'Julurkan ujung lidah sedikit di antara gigi, lalu tiup pelan.',w:'three,Tiga,3️⃣;thank,Terima kasih,🙏;think,Berpikir,🤔;thumb,Jempol,👍'},
+{n:'SH',tip:'Bibir dimonyongkan sedikit, lalu desiskan “sh” seperti menyuruh diam.',w:'ship,Kapal,🚢;fish,Ikan,🐟;shoe,Sepatu,👟;sheep,Domba,🐑'},
+{n:'CH',tip:'Mulai dengan “t”, lalu lepaskan jadi “ch” seperti “cuci”.',w:'chair,Kursi,🪑;chicken,Ayam,🐔;cheese,Keju,🧀;cherry,Ceri,🍒'},
+{n:'R dan L',tip:'R: lidah melengkung ke belakang. L: ujung lidah menempel di balik gigi atas.',w:'rabbit,Kelinci,🐰;red,Merah,🔴;lion,Singa,🦁;leaf,Daun,🍃'},
+{n:'V dan F',tip:'Gigi atas menyentuh bibir bawah. V bergetar, F tidak bergetar.',w:'van,Mobil van,🚐;violin,Biola,🎻;five,Lima,5️⃣;fox,Rubah,🦊'},
+{n:'Akhiran',tip:'Bunyikan huruf terakhir dengan jelas, walau pelan.',w:'cat,Kucing,🐱;dog,Anjing,🐶;bed,Tempat tidur,🛏️;book,Buku,📖'}];
+PL.forEach(s=>s.w=s.w.split(';').map(x=>{const[a,b,c]=x.split(',');return{en:a,id:b,e:c}}));
+const PR=[['Great job!','Hebat!'],['Excellent!','Luar biasa!'],['You did it!','Kamu berhasil!'],['Super!','Keren!']],TRY=[['Good try! Let’s try again!','Bagus! Ayo coba lagi!'],['Almost! Try again!','Hampir! Coba lagi ya!']];
+const TILES=[['adventure','🗺️','Play Adventure','Petualangan','k1'],['vocab','📚','Vocabulary World','Dunia kata','k3'],['pron','🎤','Pronunciation Lab','Latihan ucapan','k5'],['games','🎧','Listening Games','Permainan','k4'],['daily','📅','Daily Challenge','Tantangan harian','k2'],['collection','🧸','My Collection','Koleksiku','k1'],['progress','⭐','My Progress','Kemajuanku','k3']];
+const LV=['Baby Cub','Little Explorer','Brave Explorer','Word Hero','English Star'];
+const wl=wi=>ALL.filter(w=>w.wi==wi),isL=k=>(S.l[k]||0)>=2,canB=w=>/^[a-z]{3,6}$/.test(w.en);
+const learned=()=>ALL.filter(w=>isL(w.k)).length;
+function streak(){let n=0,d=new Date();const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!S.days[f(d)])d.setDate(d.getDate()-1);while(S.days[f(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function addStar(n=1){S.st+=n;S.days[dk()]=1;save();hdr()}
+
+/* AUDIO */
+let AC,voice=null;
+function tone(f,d,t=0){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={ok(){tone(660,.12);tone(880,.2,.12)},no(){tone(240,.22)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,i*.15))}};
+function pick(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|aria|jenny|google|female/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
+if(hasTTS){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,r){if(!hasTTS)return;speechSynthesis.cancel();[].concat(t).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='en-US';if(voice)u.voice=voice;u.rate=r||S.rate;u.pitch=1.1;speechSynthesis.speak(u)})}
+
+/* VISUALS */
+const buddy=m=>{const mo=m=='wow'?'<ellipse cx="50" cy="75" rx="6" ry="7" fill="#7A2E2E"/>':m=='try'?'<path d="M43 74q7 4 14 0" stroke="#23304A" stroke-width="2.5" fill="none" stroke-linecap="round"/>':'<path d="M41 71q9 9 18 0" stroke="#23304A" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+return `<svg class="buddy ${m}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#C98A4B"/><circle cx="76" cy="24" r="14" fill="#C98A4B"/><circle cx="24" cy="24" r="7" fill="#F3C9A0"/><circle cx="76" cy="24" r="7" fill="#F3C9A0"/><circle cx="50" cy="56" r="38" fill="#D99A58"/><ellipse cx="50" cy="68" rx="19" ry="15" fill="#F6D6B0"/><circle cx="37" cy="50" r="5" fill="#23304A"/><circle cx="63" cy="50" r="5" fill="#23304A"/><circle cx="38.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="64.5" cy="48.5" r="1.6" fill="#fff"/><ellipse cx="50" cy="62" rx="5" ry="3.5" fill="#23304A"/>${mo}<circle cx="27" cy="62" r="5" fill="#FF8F8F" opacity=".5"/><circle cx="73" cy="62" r="5" fill="#FF8F8F" opacity=".5"/></svg>`};
+const bud=(m,en,id)=>`<div class="bud"><button class="bb" data-act="hi" data-t="${en}" aria-label="Dengar Buddy">${buddy(m)}</button><div class="sp"><b>${en}</b><span>${id}</span></div></div>`;
+const pic=(w,s)=>w.e[0]=='#'?`<span class="dot ${s?'sm':''}" style="background:${w.e}"></span>`:/^\d+$/.test(w.e)?`<span class="num ${s?'sm':''}">${w.e}</span>`:`<span class="big ${s?'sm':''}">${w.e}</span>`;
+const worldGrid=act=>`<div class="tiles">${W.map((w,i)=>`<button class="tile" style="background:${w.c}" data-act="${act}" data-i="${i}"><i>${w.e}</i>${w.n}<small>${wl(i).filter(x=>isL(x.k)).length} dari 15 dipelajari</small></button>`).join('')}</div>`;
+
+/* STATE */
+const ui={game:null,vw:null,card:null,ps:0,pi:0,pr:null,tr:0};let G=null,rec=null;
+const route=()=>{const h=(location.hash||'#home').slice(1);return V[h]?h:'home'};
+function hdr(){const v=route();$('#top').innerHTML=(v!='home'||G?'<button class="hb" data-act="home" aria-label="Beranda">🏠</button>':'<b class="logo">English Adventure World</b>')+`<span class="sp1"></span><button class="hb" data-act="rate" aria-label="Kecepatan suara">${S.rate<.7?'🐢':S.rate<.9?'🚶':'🐇'}</button><button class="hb" data-act="snd" aria-label="Efek suara">${S.snd?'🔊':'🔇'}</button><span class="hb">⭐ ${S.st}</span>`}
+
+/* GAME ENGINE */
+const pickWords=(pool,n)=>shuf(pool.filter(w=>!isL(w.k))).concat(shuf(pool.filter(w=>isL(w.k)))).slice(0,n);
+const mixMk=(wi,types)=>()=>{const pool=wl(wi),ws=pickWords(pool,types.length);return{r:types.map((t,i)=>({t,w:t=='build'&&!canB(ws[i])?rnd(pool.filter(canB)):ws[i],pool}))}};
+const memMk=wi=>()=>({cards:shuf(pickWords(wl(wi),6).flatMap(w=>[{w,p:1},{w,p:0}])).map(c=>({...c,o:0,d:0}))});
+function seeded(){let s=+dk().replace(/-/g,'');return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dailyMk(){const r=seeded(),sh=ALL.map(w=>[r(),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),bi=sh.filter(canB);let p=0,b=0;return{r:['guess','hunt','build','guess','hunt'].map(t=>({t,w:t=='build'?bi[b++]:sh[p++],pool:ALL}))}}
+function prep(r){const w=r.w,o=shuf(r.pool.filter(x=>x.en!=w.en&&x.e!=w.e));r.no=[];r.try=0;r.done=0;
+if(r.t=='guess'){r.o=shuf([w,...o.slice(0,2)]);r.msg=['happy','What is this?','Gambar apa ini?']}
+if(r.t=='hunt'){r.o=shuf([w,...o.slice(0,3)]);r.msg=['happy',w.ins,w.insId]}
+if(r.t=='build'){r.tl=shuf(w.en.split('').map(c=>({c,u:0})));r.p=0;r.msg=['happy','Make the word!','Susun hurufnya menjadi kata!']}}
+function intro(){if(G.mem)return say('Find the pairs!');const r=G.r[G.i];say(r.t=='hunt'?r.w.ins:r.t=='guess'?'What is this?':['Make the word',r.w.en])}
+function begin(mk,title,o={}){G=Object.assign({mk,title,i:0,st:0,fin:0},o);const x=mk();if(x.cards){G.cards=x.cards;G.mem=1}else{G.r=x.r;prep(G.r[0])}render();intro()}
+function finish(){G.fin=1;if(G.daily&&S.dc!=dk()){S.dc=dk();G.bonus=1;addStar(3)}save();sfx.win();say('Hooray! You did it!');render(1)}
+function win(r){r.done=1;if(!r.try){G.st++;addStar()}S.l[r.w.k]=(S.l[r.w.k]||0)+1;save();sfx.ok();const p=rnd(PR);r.msg=['wow',p[0],p[1]];say([p[0],r.w.en,r.w.s]);render(1)}
+function wrong(r,say_){r.try++;sfx.no();const t=rnd(TRY);r.msg=['try',t[0],t[1]];if(say_)say(say_);render(1)}
+function playView(){
+if(G.fin)return bud('wow',`You got ${G.st} stars!`,`Kamu dapat ${G.st} bintang!`)+`<div class="card"><span class="big sm">${'⭐'.repeat(Math.min(G.st,12))||'🌟'}</span>${G.bonus?'<p><b>Bonus tantangan harian: +3 ⭐</b></p>':''}</div><div class="row"><button class="btn big" data-act="again">Play again</button><button class="btn" data-act="home">🏠 Home</button></div>`;
+if(G.mem){const m=G.msg||['happy','Find the pairs!','Cari pasangan gambar dan kata!'];return `${bud(...m)}<div class="pb"><i style="width:${G.cards.filter(c=>c.d).length/G.cards.length*100}%"></i></div><div class="mem">${G.cards.map((c,i)=>{const f=c.o||c.d;return `<button class="mc ${c.d?'ok':f?'op':''}" data-act="mc" data-i="${i}">${f?(c.p?pic(c.w,1):`<b>${c.w.en}</b>`):'❓'}</button>`}).join('')}</div>`}
+const r=G.r[G.i],w=r.w;let h=bud(...r.msg)+`<div class="pb"><i style="width:${G.i/G.r.length*100}%"></i></div>`;
+if(r.t=='guess')h+=`<div class="card">${pic(w)}</div><div class="opts">${r.o.map((x,i)=>`<button class="opt ${r.no.includes(i)?'no':''} ${r.done&&x==w?'ok':''}" data-act="g" data-i="${i}">${x.en}</button>`).join('')}</div>`;
+if(r.t=='hunt')h+=`<div class="row"><button class="btn" data-act="sw" data-t="${w.ins}">🔊 ${w.ins}</button></div><div class="opts">${r.o.map((x,i)=>`<button class="opt ${r.no.includes(i)?'no':''} ${r.done&&x==w?'ok':''}" data-act="g" data-i="${i}">${pic(x,1)}</button>`).join('')}</div>`;
+if(r.t=='build')h+=`<div class="card">${pic(w)}<div class="slots">${w.en.split('').map((c,i)=>`<div class="slot">${i<r.p?c:''}</div>`).join('')}</div></div><div class="row">${r.tl.map((t,i)=>`<button class="opt tl" data-act="tile" data-i="${i}" ${t.u?'disabled style="opacity:.25"':''}>${t.c}</button>`).join('')}</div>`;
+if(r.done)h+=`<div class="card"><div class="wd">${w.en}</div><p>${w.id}<br>${w.s}</p><button class="btn" data-act="sw" data-t="${esc(w.s)}">🔊</button></div><div class="row"><button class="btn big" data-act="nx">${G.i+1>=G.r.length?'Finish 🎉':'Next ➜'}</button></div>`;
+return h}
+
+/* VIEWS */
+function home(){return bud('happy','Hello! I am Buddy. Let’s play!','Halo! Aku Buddy. Ayo bermain! Sentuh Buddy untuk mendengar suaranya.')+`<div class="tiles">${TILES.map(t=>`<a class="tile ${t[4]}" href="#${t[0]}"><i>${t[1]}</i>${t[2]}<small>${t[3]}</small></a>`).join('')}</div>`}
+const adventure=()=>bud('happy','Choose a world!','Pilih dunia petualanganmu! Setiap dunia punya 8 permainan.')+worldGrid('adv');
+function games(){if(ui.game===null)return bud('happy','Let’s play a game!','Pilih permainan. “Treasure Hunt” melatih mendengar.')+`<div class="tiles">${[['guess','🖼️','Guess the Picture','Tebak gambar','k1'],['mem','🃏','Memory Match','Cocokkan kartu','k5'],['hunt','🔎','Word Treasure Hunt','Dengar dan cari','k3'],['build','🔤','Word Builder','Susun huruf','k4']].map(g=>`<button class="tile ${g[4]}" data-act="pg" data-g="${g[0]}"><i>${g[1]}</i>${g[2]}<small>${g[3]}</small></button>`).join('')}</div>`;
+return bud('happy','Choose a world!','Pilih dunia untuk permainan ini.')+worldGrid('gw')+'<div class="row"><button class="btn" data-act="pg" data-g="">⬅ Kembali</button></div>'}
+function vocab(){if(ui.vw===null)return bud('happy','Vocabulary World','Pilih dunia, lalu sentuh gambar untuk belajar kata.')+worldGrid('vw');
+return `<div class="row"><button class="btn" data-act="vw" data-i="">⬅ Dunia lain</button></div><h2>${W[ui.vw].e} ${W[ui.vw].n}</h2><div class="opts">${wl(ui.vw).map(w=>`<button class="opt" data-act="cd" data-k="${w.k}">${pic(w,1)}<br>${w.en}${isL(w.k)?' ✅':''}</button>`).join('')}</div>`}
+function modal(){const w=ALL.find(x=>x.k==ui.card);return `<div class="modal" data-act="cx"><div class="card">${pic(w)}<div class="wd">${w.en}</div><p><b>${w.id}</b> (${w.lv})</p><p>“${w.s}”</p><div class="row"><button class="btn" data-act="sw" data-t="${w.en}">🔊 Listen</button><button class="btn" data-act="sw" data-t="${w.en}" data-r=".5">🐢 Slow</button><button class="btn" data-act="sw" data-t="${esc(w.s)}">🔊 Sentence</button></div><div class="row"><button class="btn" data-act="lt" data-k="${w.k}">${isL(w.k)?'✅ Sudah dipelajari':'Tandai sudah dipelajari'}</button><button class="btn" data-act="cx">Tutup</button></div></div></div>`}
+function pron(){const s=PL[ui.ps],w=s.w[ui.pi],p=ui.pr||['happy','Listen, then say it!','Dengarkan dulu, lalu ucapkan!'];const m=ui.pr?[ui.pr.m,ui.pr.e,ui.pr.i]:p;
+return `${bud(...m)}<div class="chips">${PL.map((x,i)=>`<button class="chip ${i==ui.ps?'on':''}" data-act="ps" data-i="${i}">${x.n}</button>`).join('')}</div><div class="card"><p class="tip">${s.tip}</p>${pic(w)}<div class="wd">${w.en}</div><p>${w.id}</p><div class="row"><button class="btn" data-act="sw" data-t="${w.en}">🔊 Listen</button><button class="btn" data-act="sw" data-t="${w.en}" data-r=".5">🐢 Slow</button></div><button class="btn big mic ${rec?'on':''}" data-act="mic">🎤 ${rec?'Stop':'Say it!'}</button>${ui.pr&&ui.pr.nosr?'<div class="row"><button class="btn" data-act="said">✅ Aku sudah mengucapkannya</button></div>':''}${ui.pr&&ui.pr.h?`<p class="heard">Kata yang terdengar: “${esc(ui.pr.h)}”</p>`:''}<div class="row"><button class="btn" data-act="pnext">Next ➜</button></div></div><p class="note">Catatan orang tua: fitur ini hanya mengenali kata yang terdengar oleh browser. Ini bukan penilaian fonetik profesional, dan hasilnya bisa berbeda di tiap perangkat. Dengarkan bersama anak dan beri semangat.</p>`}
+function daily(){const d=S.dc==dk();return bud('happy','Daily Challenge!','5 soal dari semua dunia. '+(d?'Hari ini sudah selesai. Kembali lagi besok!':'Selesaikan untuk bonus 3 bintang!'))+`<div class="card"><span class="big">${d?'🏆':'🎁'}</span><button class="btn big" data-act="daily">${d?'Play again':'Start'}</button></div>`}
+function collection(){const n=learned();return bud('happy',`${n} of ${ALL.length} stickers!`,'Menangkan stiker dengan menjawab benar dua kali untuk setiap kata.')+W.map((w,i)=>{const L=wl(i),c=L.filter(x=>isL(x.k)).length;return `<h2>${w.e} ${w.n} ${c==15?'👑':''} (${c}/15)</h2><div class="sg">${L.map(x=>isL(x.k)?`<button class="stk" data-act="cd" data-k="${x.k}">${pic(x,1).replace('class="big sm"','class="x"').replace('<span class="x">','<span>')}${x.en}</button>`:'<div class="stk lock">❓</div>').join('')}</div>`}).join('')}
+function progress(){const lv=Math.min(4,Math.floor(S.st/25));return bud('happy',`You are a ${LV[lv]}!`,'Terus bermain untuk naik level. Setiap 25 bintang naik satu tingkat.')+`<div class="stat"><div><b>⭐ ${S.st}</b>Bintang</div><div><b>${learned()}</b>Kata dipelajari</div><div><b>🔥 ${streak()}</b>Hari berturut-turut</div></div><h2>Dunia</h2>${W.map((w,i)=>{const c=wl(i).filter(x=>isL(x.k)).length;return `<div class="wr"><span>${w.e}</span><div class="pb"><i style="width:${c/15*100}%"></i></div><span>${c}/15</span></div>`}).join('')}<h2>Untuk orang tua</h2><div class="card"><p>Kecepatan suara dan efek suara bisa diubah dengan tombol di bagian atas layar. Data tersimpan di browser perangkat ini saja.</p><button class="btn" data-act="reset">Hapus semua progres</button></div>`}
+const V={home,adventure,vocab,pron,games,daily,collection,progress};
+
+/* ACTIONS */
+const cur=()=>G.r[G.i];
+const A={
+hi(b){say(b.dataset.t)},sw(b){say(b.dataset.t,+b.dataset.r||0)},
+home(){G=null;ui.card=null;if(location.hash!='#home')location.hash='#home';else render()},
+rate(){const R=[.6,.8,1];S.rate=R[(R.indexOf(S.rate)+1)%3];save();hdr();say('Hello! Listen to me.')},
+snd(){S.snd=S.snd?0:1;save();hdr();sfx.ok()},
+adv(b){const wi=+b.dataset.i;begin(mixMk(wi,['guess','hunt','build','guess','hunt','build','guess','hunt']),W[wi].n)},
+pg(b){ui.game=b.dataset.g||null;render(1)},
+gw(b){const wi=+b.dataset.i,g=ui.game;begin(g=='mem'?memMk(wi):mixMk(wi,Array(6).fill(g)),W[wi].n)},
+daily(){begin(dailyMk,'Daily',{daily:1})},
+again(){const m=G.mk,t=G.title,d=G.daily;begin(m,t,{daily:d})},
+g(b){const r=cur();if(r.done)return;const i=+b.dataset.i,x=r.o[i];if(x==r.w)win(r);else{r.no.push(i);wrong(r,x.en)}},
+tile(b){const r=cur();if(r.done)return;const t=r.tl[+b.dataset.i];if(t.u)return;if(t.c==r.w.en[r.p]){t.u=1;r.p++;say(t.c);if(r.p>=r.w.en.length)win(r);else render(1)}else wrong(r)},
+nx(){G.i++;if(G.i>=G.r.length)finish();else{prep(cur());render(1);intro()}},
+mc(b){const c=G.cards,i=+b.dataset.i,k=c[i];if(G.lock||k.o||k.d)return;k.o=1;say(k.w.en);G.op=(G.op||[]).concat(i);if(G.op.length==2){G.lock=1;const[x,y]=G.op.map(n=>c[n]);if(x.w==y.w)setTimeout(()=>{if(!G)return;x.d=y.d=1;x.o=y.o=0;G.op=[];G.lock=0;G.st++;addStar();S.l[x.w.k]=(S.l[x.w.k]||0)+1;sfx.ok();const p=rnd(PR);G.msg=['wow',p[0],p[1]];if(c.every(z=>z.d))finish();else render(1)},700);else setTimeout(()=>{if(!G)return;x.o=y.o=0;G.op=[];G.lock=0;sfx.no();const t=rnd(TRY);G.msg=['try',t[0],t[1]];render(1)},1000)}render(1)},
+vw(b){ui.vw=b.dataset.i===''?null:+b.dataset.i;render()},cd(b){ui.card=b.dataset.k;render(1)},cx(b,e){if(e.target===b){ui.card=null;render(1)}},
+lt(b){const k=b.dataset.k;S.l[k]=isL(k)?0:2;save();render(1)},
+ps(b){ui.ps=+b.dataset.i;ui.pi=0;ui.pr=null;ui.tr=0;render(1)},
+pnext(){ui.pi=(ui.pi+1)%4;ui.pr=null;ui.tr=0;render(1);say(PL[ui.ps].w[ui.pi].en)},
+said(){ui.pr={m:'wow',e:'Great! You did it!',i:'Hebat! Kamu berhasil!'};addStar();sfx.ok();render(1)},
+mic(){if(rec){rec.stop();return}const t=PL[ui.ps].w[ui.pi].en;
+if(!hasSR){ui.pr={m:'try',e:'I cannot hear you here.',i:'Perangkat ini belum bisa mendengar suara. Minta orang dewasa mendengarkan, lalu tekan tombol ✅.',nosr:1};render(1);return}
+let heard=[],err='';rec=new SR();rec.lang='en-US';rec.maxAlternatives=5;
+rec.onresult=e=>{heard=[...e.results[0]].map(a=>a.transcript)};rec.onerror=e=>{err=e.error};
+rec.onend=()=>{rec=null;
+if(err=='not-allowed'||err=='service-not-allowed')ui.pr={m:'try',e:'I need your microphone.',i:'Izinkan mikrofon di browser, atau buka halaman ini di tab browser sendiri.',nosr:1};
+else if(err||!heard.length)ui.pr={m:'try',e:'I did not hear you. Try again!',i:'Suaranya belum terdengar. Dekatkan mikrofon dan coba lagi.'};
+else{const DG={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five'},ok=heard.some(a=>a.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).map(x=>DG[x]||x).includes(t));
+if(ok){const f=!ui.tr,p=f?['Excellent!','Luar biasa!']:['Great! You did it!','Kamu berhasil!'];ui.pr={m:'wow',e:p[0],i:p[1],h:heard[0]};if(f)addStar();ui.tr=0;sfx.ok();say(p[0])}
+else{ui.tr++;ui.pr=ui.tr>1?{m:'try',e:'Listen carefully!',i:'Dengarkan baik-baik, lalu coba lagi.',h:heard[0]}:{m:'try',e:'Good try! Let’s try again!',i:'Bagus! Ayo coba lagi.',h:heard[0]};sfx.no();if(ui.tr>1)say(t,.5)}}
+render(1)};
+ui.pr={m:'happy',e:'I am listening…',i:'Aku mendengarkan. Ucapkan sekarang!'};try{rec.start()}catch(x){rec=null}render(1)},
+reset(b){if(b.dataset.c){S=DEF();save();render()}else{b.dataset.c=1;b.textContent='Yakin? Tekan lagi untuk menghapus'}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b,e)});
+
+/* ROUTER */
+function render(keep){if(!keep){if(hasTTS)speechSynthesis.cancel();if(rec){rec.onend=null;try{rec.abort()}catch(e){}rec=null}}
+$('#app').innerHTML=(G?playView():V[route()]())+(ui.card?modal():'');hdr();if(!keep)scrollTo(0,0)}
+addEventListener('hashchange',()=>{G=null;ui.card=null;ui.game=null;ui.vw=null;render()});
+render();
+</script>
+</body>
+</html>
